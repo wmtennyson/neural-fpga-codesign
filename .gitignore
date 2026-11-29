@@ -5,3 +5,13 @@ artifacts/
 build/
 dist/
 .DS_Store
+
+# Dataset from kaggle
+data/
+
+# hls4ml / Vitis / Vivado outputs
+hls4ml_prj*/
+*_prj/
+*.log
+*.jou
+.Xil/

@@ -1,0 +1,12 @@
+# Install PyTorch (CPU build) first:
+#   pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+# then:
+#   pip install -r requirements.txt
+#
+# FPGA tools: AMD Vitis HLS 2025.1 + Vivado 2025.1
+# Target part: xc7a100tcsg324-1 (Arty A7-100T), maybe pynq-z2 if 100T isnt big enough or if we want coprocessor
+hls4ml==1.3.1
+numpy==2.5.5
+pandas==3.1.1
+scikit-learn==1.9.1
+matplotlib==3.11.2

@@ -1,0 +1,101 @@
+{
+  "args": {
+    "data_dir": "data",
+    "out_model": "models/ecg_cnn.pt",
+    "out_metrics": "results/train_metrics.json",
+    "epochs": 20,
+    "batch_size": 256,
+    "lr": 0.001,
+    "val_frac": 0.1,
+    "class_weights": false,
+    "seed": 0
+  },
+  "n_params": 6037,
+  "best_epoch": 20,
+  "val_macro_f1": 0.838671842918273,
+  "test_accuracy": 0.9647816553992326,
+  "test_macro_f1": 0.8260607929815063,
+  "per_class": {
+    "N": {
+      "precision": 0.9699730458221024,
+      "recall": 0.9931007837509659,
+      "f1-score": 0.9814006763390423,
+      "support": 18118.0
+    },
+    "S": {
+      "precision": 0.8898550724637682,
+      "recall": 0.552158273381295,
+      "f1-score": 0.681465038845727,
+      "support": 556.0
+    },
+    "V": {
+      "precision": 0.9081041968162084,
+      "recall": 0.8667127071823204,
+      "f1-score": 0.8869257950530035,
+      "support": 1448.0
+    },
+    "F": {
+      "precision": 0.7870370370370371,
+      "recall": 0.5246913580246914,
+      "f1-score": 0.6296296296296297,
+      "support": 162.0
+    },
+    "Q": {
+      "precision": 0.9827471798274718,
+      "recall": 0.9210199004975125,
+      "f1-score": 0.9508828250401284,
+      "support": 1608.0
+    },
+    "accuracy": 0.9647816553992326,
+    "macro avg": {
+      "precision": 0.9075433063933176,
+      "recall": 0.7715366045673571,
+      "f1-score": 0.8260607929815063,
+      "support": 21892.0
+    },
+    "weighted avg": {
+      "precision": 0.9634306324980428,
+      "recall": 0.9647816553992326,
+      "f1-score": 0.9626895737899811,
+      "support": 21892.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      17993,
+      34,
+      71,
+      9,
+      11
+    ],
+    [
+      234,
+      307,
+      14,
+      0,
+      1
+    ],
+    [
+      161,
+      4,
+      1255,
+      14,
+      14
+    ],
+    [
+      55,
+      0,
+      22,
+      85,
+      0
+    ],
+    [
+      107,
+      0,
+      20,
+      0,
+      1481
+    ]
+  ],
+  "torch_version": "2.15.0+cpu"
+}

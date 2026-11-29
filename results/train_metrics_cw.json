@@ -1,0 +1,101 @@
+{
+  "args": {
+    "data_dir": "data",
+    "out_model": "models/ecg_cnn_cw.pt",
+    "out_metrics": "results/train_metrics_cw.json",
+    "epochs": 40,
+    "batch_size": 256,
+    "lr": 0.001,
+    "val_frac": 0.1,
+    "class_weights": true,
+    "seed": 0
+  },
+  "n_params": 6037,
+  "best_epoch": 19,
+  "val_macro_f1": 0.8408767003862516,
+  "test_accuracy": 0.9606705645898045,
+  "test_macro_f1": 0.8253861007871717,
+  "per_class": {
+    "N": {
+      "precision": 0.976768453427065,
+      "recall": 0.9816204879125732,
+      "f1-score": 0.9791884600561581,
+      "support": 18118.0
+    },
+    "S": {
+      "precision": 0.701688555347092,
+      "recall": 0.6726618705035972,
+      "f1-score": 0.6868686868686869,
+      "support": 556.0
+    },
+    "V": {
+      "precision": 0.9007142857142857,
+      "recall": 0.8708563535911602,
+      "f1-score": 0.8855337078651685,
+      "support": 1448.0
+    },
+    "F": {
+      "precision": 0.5609756097560976,
+      "recall": 0.7098765432098766,
+      "f1-score": 0.6267029972752044,
+      "support": 162.0
+    },
+    "Q": {
+      "precision": 0.9676584734799483,
+      "recall": 0.9303482587064676,
+      "f1-score": 0.9486366518706405,
+      "support": 1608.0
+    },
+    "accuracy": 0.9606705645898045,
+    "macro avg": {
+      "precision": 0.8215610755448978,
+      "recall": 0.8330727027847349,
+      "f1-score": 0.8253861007871717,
+      "support": 21892.0
+    },
+    "weighted avg": {
+      "precision": 0.9610057023485782,
+      "recall": 0.9606705645898045,
+      "f1-score": 0.9607172455669559,
+      "support": 21892.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      17785,
+      137,
+      109,
+      44,
+      43
+    ],
+    [
+      173,
+      374,
+      8,
+      0,
+      1
+    ],
+    [
+      118,
+      19,
+      1261,
+      44,
+      6
+    ],
+    [
+      34,
+      2,
+      11,
+      115,
+      0
+    ],
+    [
+      98,
+      1,
+      11,
+      2,
+      1496
+    ]
+  ],
+  "torch_version": "2.15.0+cpu"
+}
