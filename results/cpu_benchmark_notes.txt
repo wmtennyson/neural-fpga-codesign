@@ -1,0 +1,17 @@
+CPU Benchmark Methodology & Fairness Notes (vs. FPGA Sweep)
+===========================================================
+
+1. Hardware & Node Gap
+   - CPU: AMD Ryzen AI 9 HX 370 (TSMC 4 nm, 12C/24T, up to 5.1 GHz boost, 28 W default TDP / 15-54 W cTDP).
+   - FPGA: AMD/Xilinx Artix-7 xc7a100tcsg324-1 (28 nm, 100 MHz target clock).
+   - Both run the exact same trained ECGNet model (models/ecg_cnn_cw.pt, ~6k params, ~42k MACs) at batch_size = 1 with input shape (1, 1, 187).
+
+2. Measured Wall-Clock vs. Post-Synthesis OOC Estimates
+   - CPU latency is measured wall-clock time on silicon inside WSL2/Ubuntu using PyTorch 2.15.0+cpu in FP32 eager mode (torch.inference_mode(), 500 warmup + 5,000 timed iterations). This includes Python/PyTorch dispatch and OS scheduling overhead.
+   - FPGA power and timing are Vivado post-synthesis, out-of-context (OOC) estimates using vector-less switching activity. They exclude host-to-FPGA I/O (DMA/AXI/UART), off-chip memory, and board-level power regulators.
+
+3. Threading & Baseline Selection
+   - Single-thread execution (25.44 us median, 39,311 inf/s) is used as the primary CPU baseline rather than 12-thread execution (55.55 us median, 18,003 inf/s), because thread-dispatch overhead exceeds compute time on a 42k-MAC model.
+
+4. Power Comparison Caveat
+   - The CPU's 28 W default TDP is a package thermal ceiling, not measured single-core active power during this benchmark. Even under light single-thread load, active core + SoC power on a laptop APU remains an order of magnitude above the Artix-7's 0.231-0.571 W on-chip estimate.

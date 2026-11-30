@@ -1,0 +1,28 @@
+{
+  "cpu": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+  "torch_version": "2.15.0+cpu",
+  "model_path": "models/ecg_cnn_cw.pt",
+  "input_shape": [
+    1,
+    1,
+    187
+  ],
+  "warmup": 500,
+  "iters": 5000,
+  "single_thread": {
+    "threads": 1,
+    "mean_us": 27.41,
+    "median_us": 25.44,
+    "p95_us": 31.26,
+    "p99_us": 80.13,
+    "throughput_inf_per_s": 39311.27
+  },
+  "multi_thread": {
+    "threads": 12,
+    "mean_us": 62.7,
+    "median_us": 55.55,
+    "p95_us": 108.01,
+    "p99_us": 151.22,
+    "throughput_inf_per_s": 18003.26
+  }
+}
