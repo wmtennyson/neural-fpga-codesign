@@ -29,7 +29,7 @@ def load_split(data_dir, split):
             f"{path} not found. Download the Kaggle 'ECG Heartbeat Categorization "
             f"Dataset' and put mitbih_train.csv / mitbih_test.csv in {data_dir}/"
         )
-    arr = pd.read_csv(path, header=None).to_numpy(dtype=np.float32)
+    arr = pd.read_csv(path, header=None).to_numpy(dtype=np.float32, copy=True)
     if arr.shape[1] != N_SAMPLES + 1:
         raise ValueError(f"Expected {N_SAMPLES + 1} columns in {path}, got {arr.shape[1]}")
     X = arr[:, :N_SAMPLES][:, None, :]
