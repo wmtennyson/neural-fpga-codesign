@@ -1,0 +1,2 @@
+tag,model,precision,reuse_factor,strategy,part,clock_ns,torch_acc,hls_acc,torch_macro_f1,hls_macro_f1,agreement,latency_cycles,ii,dsp,lut,ff,bram,power_w
+cw,models/ecg_cnn_cw.pt,"ap_fixed<16,6>",32,Resource,xc7a100tcsg324-1,10.0,0.9607,0.9599,0.8254,0.8227,0.9966,,,,,,,

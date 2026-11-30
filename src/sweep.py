@@ -60,13 +60,17 @@ def main():
     p.add_argument("--out-root", default="sweep")
     p.add_argument("--no-eval", action="store_true")
     p.add_argument("--only", nargs="*", help="Only generate these tags")
+    p.add_argument("--add", nargs=2, action="append", default=[], metavar=("TAG", "PRECISION"),
+                   help='Extra config with the balanced reuse factors, e.g. --add p10_6 "ap_fixed<10,6>"')
     args = p.parse_args()
 
     out_root = Path(args.out_root)
     out_root.mkdir(exist_ok=True)
     convert = Path(__file__).with_name("convert_hls4ml.py")
 
-    for tag, precision, rfs in CONFIGS:
+    balanced = {"conv1": 7, "conv2": 40, "fc1": 160, "fc2": 32}
+    configs = CONFIGS + [(tag, prec, balanced) for tag, prec in args.add]
+    for tag, precision, rfs in configs:
         if args.only and tag not in args.only:
             continue
         print(f"\n===== {tag}: {precision} {rfs} =====", flush=True)
